@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>معسكر أولى ثانوي 🔥</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:Tahoma,sans-serif; }
+  body { background:#07090e; color:#fff; padding:15px; display:flex; justify-content:center; }
+  .wrap { max-width:650px; width:100%; display:flex; flex-direction:column; gap:15px; }
+  .box { background:#101520; border:1px solid #232e42; border-radius:18px; padding:18px; }
+  h1 { color:#00f3ff; font-size:1.5rem; text-align:center; margin-bottom:10px; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center; }
+  .stat { background:#080b10; padding:10px; border-radius:12px; border:1px solid #1d2636; }
+  .stat b { display:block; color:#00f3ff; font-size:1.1rem; margin-top:4px; }
+  .pbg { background:#080b10; height:12px; border-radius:8px; overflow:hidden; margin:10px 0 14px; }
+  .pfill { background:#2ecc71; height:100%; width:0%; transition:0.3s; }
+  .tabs { display:flex; gap:6px; overflow-x:auto; padding-bottom:6px; margin-bottom:10px; }
+  .tab { background:#080b10; color:#9aa7bd; border:1px solid #232e42; padding:7px 12px; border-radius:10px; cursor:pointer; white-space:nowrap; font-size:0.85rem; }
+  .tab.act { background:#00f3ff; color:#000; font-weight:bold; }
+  li { background:#080b10; padding:10px 12px; border-radius:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; border:1px solid #1c2433; flex-wrap:wrap; }
+  li.dn span { text-decoration:line-through; color:#66758f; }
+  .yt { background:#ff0033; color:#fff; border:none; padding:6px 12px; border-radius:6px; font-size:0.82rem; font-weight:bold; cursor:pointer; }
+  .row { display:flex; gap:8px; margin-top:10px; }
+  input { flex:1; background:#080b10; border:1px solid #28344a; color:#fff; padding:10px; border-radius:10px; }
+  button { background:#00f3ff; color:#000; border:none; padding:10px 15px; border-radius:10px; font-weight:bold; cursor:pointer; }
+  .sh { background:#25D366; width:100%; margin-top:10px; }
+  .sec { background:#1e2738; color:#fff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="box">
+    <h1>🔥 معسكر أولى ثانوي (12 يوم)</h1>
+    <div class="grid">
+      <div class="stat">المتبقي<b id="cd">12ي</b></div>
+      <div class="stat">نقاطك<b id="xp">0 XP</b></div>
+      <div class="stat">الرانك<b id="rk" style="color:#f5d061">مبتدئ</b></div>
+    </div>
+  </div>
+  <div class="box">
+    <div style="display:flex;justify-content:space-between;color:#f5d061;font-weight:bold;"><span>📚 خطة المواد والشرح المباشر</span><span id="pct" style="color:#2ecc71">0%</span></div>
+    <div class="pbg"><div class="pfill" id="pb"></div></div>
+    <div class="tabs" id="tbs"></div>
+    <ul id="lst" style="list-style:none;"></ul>
+    <div class="row"><input id="inp" placeholder="أضف درس أو الصق لينك فيديو..."><button onclick="add()">+ إضافة</button></div>
+    <button class="sh" onclick="shr()">📲 انسخ إنجازي لجروب الشلة</button>
+  </div>
+  <div class="box" style="text-align:center;">
+    <div style="color:#f5d061;font-weight:bold;">⏱️ مؤقت التركيز (50 دقيقة)</div>
+    <div id="td" style="font-size:2.8rem;font-weight:bold;color:#2ecc71;margin:8px 0;">50:00</div>
+    <button id="tb" onclick="togT()">ابدأ</button>
+    <button class="sec" onclick="resT()">إعادة</button>
+    <button class="sec" id="rb" onclick="togR()">🌧️ صوت مطر</button>
+  </div>
+</div>
+<script>
+  let end = localStorage.getItem('s1e9') || (Date.now() + 12*864e5);
+  localStorage.setItem('s1e9', end);
+  setInterval(() => { let d = Math.max(0, end - Date.now()); document.getElementById('cd').innerText = Math.floor(d/864e5)+'ي '+Math.floor((d/36e5)%24)+'س'; }, 1000);
+
+  function playVid(id) {
+    if (id.startsWith('http')) { window.open(id, '_blank'); return; }
+    const ytWatch = atob("aHR0cHM6Ly93d3cueW91dHViZS5jb20vd2F0Y2g/dj0=");
+    window.open(ytWatch + id, '_blank');
+  }
+
+  const def = {
+    "العلوم المتكاملة": [
+      { t: "ي1: شرح الغلاف المائي كاملًا (د. أحمد الجوهري)", v: "B9zDWv2c7bs", d: 0 },
+      { t: "ي2: المحاضرة الأولى ودورة الماء (د. الجوهري)", v: "Zih5RUdgY2o", d: 0 },
+      { t: "ي3: مراجعة ليلة الامتحان المنهج كامل", v: "oFdsbRQgwgg", d: 0 }
+    ],
+    "الرياضيات": [
+      { t: "ي4: مراجعة الجبر كاملًا (م. لطفي زهران)", v: "uKjOcPclC7g", d: 0 },
+      { t: "ي5: المراجعة النهائية الجبر (م. لطفي زهران)", v: "UpHqjTjT-Wo", d: 0 },
+      { t: "ي6: مراجعة الوحدة الأولى جبر (م. لطفي زهران)", v: "kRe03DYv59Y", d: 0 }
+    ],
+    "اللغة العربية": [
+      { t: "ي7: مراجعة النحو كامل (أ. رضا الفاروق)", v: "dnbdjBGANW8", d: 0 },
+      { t: "ي8: مراجعة الأدب كامل (أ. رضا الفاروق)", v: "4OFweCCCXqM", d: 0 },
+      { t: "ي9: مراجعة البلاغة كاملة (أ. رضا الفاروق)", v: "0q_uizz0gPg", d: 0 }
+    ],
+    "التاريخ والفلسفة": [
+      { t: "ي10: المراجعة الأقوى في التاريخ (القيصر أحمد يوسف)", v: "VidU0ggib3Q", d: 0 },
+      { t: "ي11: المراجعة النهائية تاريخ (القيصر جمعة السيد)", v: "9dJ-CiHEH9g", d: 0 },
+      { t: "ي12: مراجعة ليلة الامتحان تاريخ (المؤرخ أحمد عادل)", v: "LNm6eUiAf4A", d: 0 }
+    ]
+  };
+
+  let db = JSON.parse(localStorage.getItem('s1d9')) || def, cur = Object.keys(db)[0];
+
+  function rnd() {
+    let tb = document.getElementById('tbs'), ls = document.getElementById('lst');
+    tb.innerHTML = ''; ls.innerHTML = ''; let tot = 0, dn = 0;
+    Object.keys(db).forEach(s => {
+      let b = document.createElement('div'); b.className = 'tab' + (s===cur?' act':'');
+      b.innerText = s; b.onclick = () => { cur = s; rnd(); }; tb.appendChild(b);
+      db[s].forEach(x => { tot++; if(x.d) dn++; });
+    });
+    db[cur].forEach((x, i) => {
+      let li = document.createElement('li'); if(x.d) li.className = 'dn';
+      let btn = x.v ? `<button class="yt" onclick="playVid('${x.v}')">▶ تشغيل الفيديو</button>` : '';
+      li.innerHTML = `<span onclick="tog(${i})" style="cursor:pointer;flex:1">${x.d?'✅ ':'⬜ '}${x.t}</span><div>${btn} <button class="sec" style="padding:5px 9px;" onclick="del(${i})">✕</button></div>`;
+      ls.appendChild(li);
+    });
+    let p = tot ? Math.round((dn/tot)*100) : 0, xp = dn*50;
+    document.getElementById('pct').innerText = p+'%'; document.getElementById('pb').style.width = p+'%';
+    document.getElementById('xp').innerText = xp+' XP';
+    document.getElementById('rk').innerText = xp>=500?'أسطورة 👑':(xp>=300?'وحش 🔥':(xp>=150?'مجتهد 💪':'مبتدئ'));
+    localStorage.setItem('s1d9', JSON.stringify(db));
+  }
+  function tog(i) { db[cur][i].d = db[cur][i].d ? 0 : 1; rnd(); }
+  function del(i) { db[cur].splice(i, 1); rnd(); }
+  function add() {
+    let v = document.getElementById('inp').value.trim(); if(!v) return;
+    db[cur].push(v.startsWith('http') ? {t:'فيديو مراجعة إضافي', v:v, d:0} : {t:v, v:'', d:0});
+    document.getElementById('inp').value = ''; rnd();
+  }
+  function shr() {
+    navigator.clipboard.writeText(`🔥 معسكر أولى ثانوي:\n📊 إنجازي: ${document.getElementById('pct').innerText}\n⚡ نقاطي: ${document.getElementById('xp').innerText}\n🏆 الرانك: ${document.getElementById('rk').innerText}`);
+    alert('تم النسخ! ابعته في جروب صحابك 🔥');
+  }
+  rnd();
+
+  let sec = 3000, ti = null;
+  function togT() {
+    let b = document.getElementById('tb');
+    if(ti) { clearInterval(ti); ti=null; b.innerText='استكمال'; }
+    else { b.innerText='إيقاف'; ti=setInterval(()=>{ if(sec>0){sec--; document.getElementById('td').innerText=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');} },1000); }
+  }
+  function resT() { clearInterval(ti); ti=null; sec=3000; document.getElementById('td').innerText='50:00'; document.getElementById('tb').innerText='ابدأ'; }
+
+  let ac, rg, ro = 0;
+  function togR() {
+    if(!ac) {
+      ac = new (window.AudioContext||window.webkitAudioContext)();
+      let bf = ac.createBuffer(1, ac.sampleRate*2, ac.sampleRate), d = bf.getChannelData(0);
+      for(let i=0; i<d.length; i++) d[i] = Math.random()*2-1;
+      let sr = ac.createBufferSource(); sr.buffer = bf; sr.loop = true;
+      let fl = ac.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = 400;
+      rg = ac.createGain(); rg.gain.value = 0; sr.connect(fl); fl.connect(rg); rg.connect(ac.destination); sr.start();
+    }
+    if(ac.state==='suspended') ac.resume();
+    ro = !ro; rg.gain.value = ro ? 0.08 : 0; document.getElementById('rb').innerText = ro ? '🌧️ إيقاف' : '🌧️ صوت مطر';
+  }
+</script>
+</body>
+</html>
+
