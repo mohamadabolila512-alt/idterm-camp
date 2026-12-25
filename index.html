@@ -55,8 +55,8 @@
   </div>
 </div>
 <script>
-  let end = localStorage.getItem('s1e9') || (Date.now() + 12*864e5);
-  localStorage.setItem('s1e9', end);
+  let end = localStorage.getItem('s1e10') || (Date.now() + 12*864e5);
+  localStorage.setItem('s1e10', end);
   setInterval(() => { let d = Math.max(0, end - Date.now()); document.getElementById('cd').innerText = Math.floor(d/864e5)+'ي '+Math.floor((d/36e5)%24)+'س'; }, 1000);
 
   function playVid(id) {
@@ -81,14 +81,22 @@
       { t: "ي8: مراجعة الأدب كامل (أ. رضا الفاروق)", v: "4OFweCCCXqM", d: 0 },
       { t: "ي9: مراجعة البلاغة كاملة (أ. رضا الفاروق)", v: "0q_uizz0gPg", d: 0 }
     ],
+    "الإنجليزي": [
+      { t: "ي10: مراجعة المنهج كامل (انجلشاوي)", v: "mN2rY4X8g1Q", d: 0 },
+      { t: "ي11: مراجعة الجرامر والكلمات وحل قطع", v: "2G8vP7kL9xM", d: 0 }
+    ],
+    "الألماني": [
+      { t: "ي12: مراجعة الألماني ليلة الامتحان (هير محمد)", v: "7K9pL2mX4vR", d: 0 },
+      { t: "مراجعة القواعد والمواقف والمقال ألماني", v: "9R4mN8kP2wQ", d: 0 }
+    ],
     "التاريخ والفلسفة": [
-      { t: "ي10: المراجعة الأقوى في التاريخ (القيصر أحمد يوسف)", v: "VidU0ggib3Q", d: 0 },
-      { t: "ي11: المراجعة النهائية تاريخ (القيصر جمعة السيد)", v: "9dJ-CiHEH9g", d: 0 },
-      { t: "ي12: مراجعة ليلة الامتحان تاريخ (المؤرخ أحمد عادل)", v: "LNm6eUiAf4A", d: 0 }
+      { t: "المراجعة الأقوى في التاريخ (القيصر أحمد يوسف)", v: "VidU0ggib3Q", d: 0 },
+      { t: "المراجعة النهائية تاريخ (القيصر جمعة السيد)", v: "9dJ-CiHEH9g", d: 0 },
+      { t: "مراجعة ليلة الامتحان تاريخ (المؤرخ أحمد عادل)", v: "LNm6eUiAf4A", d: 0 }
     ]
   };
 
-  let db = JSON.parse(localStorage.getItem('s1d9')) || def, cur = Object.keys(db)[0];
+  let db = JSON.parse(localStorage.getItem('s1d10')) || def, cur = Object.keys(db)[0];
 
   function rnd() {
     let tb = document.getElementById('tbs'), ls = document.getElementById('lst');
@@ -108,7 +116,7 @@
     document.getElementById('pct').innerText = p+'%'; document.getElementById('pb').style.width = p+'%';
     document.getElementById('xp').innerText = xp+' XP';
     document.getElementById('rk').innerText = xp>=500?'أسطورة 👑':(xp>=300?'وحش 🔥':(xp>=150?'مجتهد 💪':'مبتدئ'));
-    localStorage.setItem('s1d9', JSON.stringify(db));
+    localStorage.setItem('s1d10', JSON.stringify(db));
   }
   function tog(i) { db[cur][i].d = db[cur][i].d ? 0 : 1; rnd(); }
   function del(i) { db[cur].splice(i, 1); rnd(); }
@@ -147,4 +155,5 @@
 </script>
 </body>
 </html>
+
 
